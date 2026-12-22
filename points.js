@@ -1,7 +1,7 @@
 // 26,500 points, one for each test of the dam. Each scene gives them a place inside its frame.
 // When they arrive, the original image appears in the same place. The scroll moves everything.
 (() => {
-  const TOTAL = 26500, $ = (s, e = document) => e.querySelector(s);
+  const SIDE = document.documentElement.lang === "es" ? "38,5 m" : "38.5 m", TOTAL = 26500, $ = (s, e = document) => e.querySelector(s);
   if ($("#next")) $("#next svg").innerHTML = DRAWINGS.letters.map((p, n) => `<path class="${n % 20 === 12 ? "o" : ""}" d="M${p.map(q => q.join(" ")).join("L")}"/>`).join("");
   document.querySelectorAll("#path li").forEach(li => {
     const [from, to] = [li.dataset.from, li.dataset.to].map(y => (y - 2017.6) / 9.4 * 100);
@@ -180,7 +180,7 @@
     pen.beginPath();
     [-88.5, -50, 50, 88.5].forEach(x => { const px = put(x / 184, 0, 0)[0]; pen.moveTo(px, y - 5); pen.lineTo(px, y + 5); });
     pen.moveTo(put(-88.5 / 184, 0, 0)[0], y); pen.lineTo(put(88.5 / 184, 0, 0)[0], y); pen.stroke();
-    [[-69.25, "38.5 m"], [0, "100 m"], [69.25, "38.5 m"]].forEach(([x, text]) => pen.fillText(text, put(x / 184, 0, 0)[0], y - 13));
+    [[-69.25, SIDE], [0, "100 m"], [69.25, SIDE]].forEach(([x, text]) => pen.fillText(text, put(x / 184, 0, 0)[0], y - 13));
   }
 
   // The stages are the dots. The line connects them from today to the first one
@@ -245,6 +245,12 @@
   measure();
   addEventListener("scroll", ask, {passive: true}); addEventListener("resize", measure); document.addEventListener("visibilitychange", ask);
   document.fonts?.ready.then(() => { trace(); load(scenes.at(-1)); ask(); });
+  const arrive = s => s.start + (s.travel + s.stay * (s.id === "bridge" ? .7 : .1)) * height;
+  if (location.hash) {  // from the other language, in the same scene
+    const s = scenes.find(x => "#scene=" + x.id === location.hash);
+    if (s) { history.scrollRestoration = "manual"; requestAnimationFrame(() => { scrollTo(0, s.id === "path" ? s.section.offsetTop : s.id === "start" ? 0 : arrive(s)); position = scrollY; ask(); }); }
+  }
+  $("#language").addEventListener("click", e => { const s = scenes.filter(x => position + 1 >= x.start).at(-1); e.currentTarget.hash = "scene=" + s.id; });
   addEventListener("focusin", e => {  // the keyboard also moves the scenes
     const s = scenes.find(x => x.stage.contains(e.target));
     if (s && s.id !== "path" && !s.stage.matches(".on")) scrollTo(0, s.start + (s.travel + s.stay * .5) * height);

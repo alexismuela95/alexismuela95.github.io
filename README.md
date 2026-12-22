@@ -4,7 +4,7 @@ Personal site of [Alexis Muela](https://alexismuela.com): selected work.
 
 The home page draws 26,500 points with WebGL, one for each test of a dam. `points.js` gives them a place in each scene, and the scroll moves them. When they arrive, the original image appears in the same place. Without WebGL, the page shows the text and the images.
 
-Each scene is a file in `scenes/`. `python scripts/build.py` joins them in `index.html`.
+Each scene is a file in `scenes/`. `python scripts/build.py` joins them in `index.html` and, with the texts of `scenes/es.json`, in `es/index.html`.
 
 The site is static. The file `drawings.js` and the images are generated from the repositories of the projects, with:
 
