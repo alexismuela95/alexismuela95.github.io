@@ -1,84 +1,101 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexis Muela - Ingeniero Civil</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #b73838;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1, h2, p {
-            color: #3d23a4;
-        }
-
-        .experience {
-            margin-top: 20px;
-        }
-
-        .contact-bar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            background-color: #333;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexis Muela. Civil engineering, data and maps</title>
+<meta name="description" content="Civil engineer from Quito. 26,500 points, one for each test of a dam, become an article, a bridge and two maps.">
+<meta name="theme-color" content="#1B1B1B">
+<meta property="og:title" content="Alexis Muela">
+<meta property="og:description" content="Civil engineering, data and maps">
+<meta property="og:image" content="https://alexismuela.com/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alexismuela.com/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="points" aria-hidden="true"></canvas>
+<main>
 
-<header>
-    <h1>Alexis Muela</h1>
-    <p>QC Coordinator | Civil Structural Engineer | Mining</p>
-</header>
-
-<div class="container">
-    <section id="extract">
-        <h2>Extracto</h2>
-        <p>Books and bridges have been my source of inspiration, my journey from 3D modeling and structural analysis has led me to my current role as a Quality Control Coordinator at Ecuacorriente S.A., where I ensure high standards in tailings dam construction. With a background in site engineering, my expertise lies in blending technical design and quality control for bridges, reflecting a passion for excellence in every project.</p>
-    </section>
-
-    <section class="experience">
-        <h2>Experiencia</h2>
-        <!-- Aquí puedes agregar cada experiencia laboral -->
-        <h3>Ecuacorriente S.A.</h3>
-        <p>Coordinador QC Departamento de Gestión de Depósito de Relaves</p>
-        <p>octubre de 2023 - Present (5 meses)</p>
-        <p>El Pangui, Zamora Chinchipe, Ecuador</p>
-        <p>Dar seguimiento y controlar la ejecución de los ensayos de campo y laboratorio según normativa ASTM...</p>
-
-        <!-- Agrega más experiencias laborales según sea necesario -->
-
-    </section>
+<section id="start"><div class="stage">
+<div class="frame"></div>
+<div class="text">
+<h1>alexis <b>muela</b></h1>
+<p class="what">Civil engineering, data and maps</p>
+<p>There are <b>26,500 points</b> on this page, one for each test of a dam. Scroll, and they become my work.</p>
 </div>
+</div></section>
 
-<div class="contact-bar">
-    <h3>Contactar</h3>
-    <p>Email: bryanmuela@hotmail.com</p>
-    <p>LinkedIn: <a href="www.linkedin.com/in/amuela95">www.linkedin.com/in/amuela95</a></p>
+<section id="article"><div class="stage">
+<div class="frame"><div class="axis crisp"><span style="left:4.6%">2022</span><span style="left:31.8%">2023</span><span style="left:59.1%">2024</span><span style="left:86.4%">2025</span><b>1,503 tests<br>in one month</b></div></div>
+<div class="text">
+<h2>Every test in <b>its month</b></h2>
+<p>These are the quality tests of a dam under construction, from 2021 to 2025. They were in spreadsheets. In this article, they are in one database that a team can question in real time.</p>
+<p class="key"><i></i>The colour is the level of the dam, from 905 to 970 m</p>
+<p class="go"><a href="https://doi.org/10.18272/aci.4049">Read the article</a></p>
 </div>
+<a class="sheet" href="https://doi.org/10.18272/aci.4049"><img src="images/article.webp" alt="First page of the article: Integration of digital tools for structural reliability in tailing storage facilities" width="760" height="1106"></a>
+</div></section>
 
+<section id="bridge"><div class="stage">
+<canvas id="model" role="img" aria-label="Model of the bridge, 177 metres long, with spans of 38.5, 100 and 38.5 metres"></canvas>
+<div class="frame"></div>
+<div class="text">
+<h2>A bridge built from <b>both sides</b></h2>
+<p>Bridge over the Guayllabamba River, Ecuador. In 2021 I supported its technical coordination: drawing reviews, clash detection in the BIM model and schedule.</p>
+</div>
+<dl class="facts">
+<div><dt>177 m</dt><dd>of post-tensioned concrete, in three spans</dd></div>
+<div><dt>68</dt><dd>segments that advance in pairs, so that each pier stays in balance</dd></div>
+<div><dt>2 m</dt><dd>the last piece, which closes the bridge in the middle</dd></div>
+</dl>
+</div></section>
+
+<section id="quito"><div class="stage">
+<div class="frame"><img class="crisp" src="images/quito.webp" alt="The Quito Subway: the city within 800 metres of each metro station" width="2000" height="2400"></div>
+<div class="text">
+<h2>A city, seen from <b>its metro</b></h2>
+<p>What can you reach in a walk of ten minutes from each station? Only the answer is in light.</p>
+<p class="go"><a href="https://public.tableau.com/app/profile/bryan.muela/viz/thequitosubway/Dashboard14">Open the map</a><a href="https://github.com/alexismuela95/quito-metro-map">How it is made</a></p>
+<figure><img src="images/viz-of-the-day.webp" alt="The Quito Subway on the home page of Tableau Public, as Viz of the Day" width="591" height="610"><figcaption><b>Viz of the Day</b>Tableau Public</figcaption></figure>
+</div>
+</div></section>
+
+<section id="interlagos"><div class="stage">
+<div class="frame"><img class="crisp" src="images/interlagos.webp" alt="Dashboard of the Interlagos Grand Prix: circuit, winners, teams and drivers" width="2600" height="1114"></div>
+<div class="text">
+<h2>42 races on <b>one screen</b></h2>
+<div><p>The circuit, the winners and the teams of Interlagos since 1973. PostgreSQL, QGIS and Tableau, with a tutorial to make your own.</p>
+<p class="go"><a href="https://public.tableau.com/app/profile/bryan.muela/viz/InterlagosGPDataMap/engBrazilcircuit">Open the dashboard</a><a href="https://github.com/alexismuela95/interlagos-dashboard">Read the tutorial</a></p></div>
+</div>
+</div></section>
+
+<section id="path"><div class="stage">
+<h2>From concrete <b>to data</b></h2>
+<p class="intro">Each step added a tool, and none of them replaced the previous one.</p>
+<div class="dots"><svg class="line" aria-hidden="true"></svg><ol class="frame">
+<li data-from="2017.7" data-to="2018"><i></i><div><h3>Exchange in Toronto</h3><p>York University, with the ELAP scholarship of Canada</p></div></li>
+<li data-from="2017.85" data-to="2019.55"><i></i><div><h3>Building of 8 storeys</h3><p><b>BIM modelling</b> Structural analysis and drawings</p></div></li>
+<li data-from="2019" data-to="2021"><i></i><div><h3>Towers of 500 kV</h3><p><b>SAP2000</b><b>Python</b> First place at Rice University, Houston</p></div></li>
+<li data-from="2019.7" data-to="2020.3"><i></i><div><h3>High-rise buildings</h3><p>Coordination of 25 storeys, with QR codes on site</p></div></li>
+<li data-from="2021.1" data-to="2022"><i></i><div><h3>Bridge of 177 m</h3><p><b>BIM coordination</b> Clash detection and schedule</p></div></li>
+<li data-from="2022" data-to="2022.5"><i></i><div><h3>Bridge of 28 m</h3><p>Site supervision: piles, concrete and tolerances</p></div></li>
+<li data-from="2022.5" data-to="2023.8"><i></i><div><h3>Drawings of a dam</h3><p><b>Civil 3D</b><b>Dynamo</b> Design, construction and as-built</p></div></li>
+<li data-from="2023.8" data-to="2026.9" class="now"><i></i><div><h3>Data of a dam</h3><p><b>PostgreSQL</b><b>Python</b><b>Tableau</b> 26,500 tests and more than 370 instruments</p></div></li>
+<li data-from="2024" data-to="2025.9" class="now"><i></i><div><h3>Classroom</h3><p><b>SQL</b><b>Tableau</b> MSc, and workshops at two universities</p></div></li>
+</ol></div>
+<blockquote cite="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"><p>You can't connect the dots looking forward; <b>you can only connect them looking backwards.</b></p><footer>Steve Jobs, Stanford, 2005</footer></blockquote>
+<div class="end">
+<p>Also in my toolbox: QGIS, R, Power BI, ETABS, SAFE, Revit, Navisworks and AutoCAD.</p>
+<nav><a href="https://www.linkedin.com/in/amuela95">LinkedIn</a><a href="https://github.com/alexismuela95">GitHub</a><a href="https://public.tableau.com/app/profile/bryan.muela">Tableau Public</a></nav>
+<small>Maps: data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Monthly tests: figure 4 of the <a href="https://doi.org/10.18272/aci.4049">article</a>, CC BY-NC 4.0. The model of the bridge is a simplified drawing of mine.</small>
+</div>
+</div></section>
+
+
+</main>
+<script src="drawings.js"></script>
+<script src="points.js"></script>
 </body>
 </html>
