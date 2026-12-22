@@ -1,6 +1,6 @@
 """Join the scenes of the home page.
 
-  python scripts/build.py            the public pages: index.html and es/index.html
+  python scripts/build.py            the public pages: index.html (Spanish) and en/index.html
   python scripts/build.py --drafts   also the scenes in progress: preview.html (not in Git)
 
 To publish a scene in progress: move its file from drafts/ to scenes/, its image from drafts/images/
@@ -35,9 +35,8 @@ def spanish(page):
     if missing:
         sys.exit("Without translation:\n" + "\n".join(missing))
     page = page[:head].replace('lang="en"', 'lang="es"') + body
-    page = re.sub(r'(src|href)="(images/|drafts/|fonts/|style|points|drawings)', r'\1="../\2', page)
-    page = page.replace('href="es/" lang="es" hreflang="es" LANGUAGE><b>EN</b><span>ES</span>', 'href="../" lang="en" hreflang="en" aria-label="View in English"><span>EN</span><b>ES</b>')
-    return page.replace('<link rel="canonical" href="https://alexismuela.com/">', '<link rel="canonical" href="https://alexismuela.com/es/">')
+    page = page.replace('href="../" lang="es" hreflang="es" LANGUAGE><b>EN</b><span>ES</span>', 'href="en/" lang="en" hreflang="en" aria-label="View in English"><span>EN</span><b>ES</b>')
+    return page.replace('<link rel="canonical" href="https://alexismuela.com/en/">', '<link rel="canonical" href="https://alexismuela.com/">')
 
 
 def main():
@@ -53,10 +52,11 @@ def main():
     if drafts:
         page = page.replace('<script src="points.js">', '<script src="drafts/drawings.js"></script>\n<script src="points.js">')
     target = ROOT / ("preview.html" if drafts else "index.html")
-    target.write_text(page, encoding="utf-8", newline="\n")
-    (ROOT / "es").mkdir(exist_ok=True)
-    (ROOT / "es" / target.name).write_text(spanish(page), encoding="utf-8", newline="\n")
-    print(target.name, len(scenes), "scenes, in English and Spanish")
+    target.write_text(spanish(page), encoding="utf-8", newline="\n")
+    (ROOT / "en").mkdir(exist_ok=True)
+    page = re.sub(r'(src|href)="(images/|drafts/|fonts/|style|points|drawings)', r'\1="../\2', page)
+    (ROOT / "en" / target.name).write_text(page, encoding="utf-8", newline="\n")
+    print(target.name, len(scenes), "scenes, in Spanish and English")
 
 
 if __name__ == "__main__":
