@@ -9,7 +9,7 @@
   });
   const canvas = $("#points"), gl = canvas.getContext("webgl", {antialias: false, alpha: false});
   if (!gl) return;  // the page works without the drawing
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, beside = matchMedia("(min-width: 900px), (orientation: landscape)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, beside = matchMedia("(min-width: 900px) and (min-height: 501px)");
   const random = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(TOTAL);
   const GREY = [140, 140, 140], LIGHT = [216, 216, 216], BLUE = [59, 180, 210], INK = [240, 240, 240];
   const mix = (a, b, t) => a + (b - a) * t, limit = t => Math.min(1, Math.max(0, t)), ease = t => (t = limit(t)) * t * (3 - 2 * t);
@@ -155,11 +155,12 @@
   const ROUTE = {quito: [[.6, .1], [.6, .3], [.5, .42], [.32, .58], [.22, .76], [.13, .9]], interlagos: [[.12, .5], [.3, .5], [.5, .5], [.7, .5], [.88, .5]]};
   const camera = s => {
     const route = ROUTE[s.id], wide = beside.matches;
-    if (!route || calm || (wide && s.id === "interlagos")) return;
+    if (!route || calm || s.id === "interlagos") return;
     const zoom = s.id === "quito" ? (wide ? 2 : 2.4) : 2.6, near = ease((s.hold - .12) / .16) * (1 - ease((s.hold - .8) / .16));
     const step = limit((s.hold - .26) / .54) * (route.length - 1), k = Math.min(route.length - 2, Math.floor(step)), x = mix(route[k][0], route[k + 1][0], step - k), y = mix(route[k][1], route[k + 1][1], step - k);
-    const scale = mix(1, zoom, near);
-    s.frame.style.transform = near ? `translate(${(.5 - x) * 100 * scale * near}%,${(.5 - y) * 100 * scale * near}%) scale(${scale})` : "";
+    const scale = mix(1, zoom, near), target = s.id === "interlagos" ? (s.frame.firstElementChild || s.frame) : s.frame;
+    const maxShift = (scale - 1) / 2, dx = s.id === "interlagos" ? Math.max(-maxShift, Math.min(maxShift, (.5 - x) * scale)) * 100 * near : (.5 - x) * 100 * scale * near, dy = s.id === "interlagos" ? Math.max(-maxShift, Math.min(maxShift, (.5 - y) * scale)) * 100 * near : (.5 - y) * 100 * scale * near;
+    target.style.transform = near ? `translate(${dx}%,${dy}%) scale(${scale})` : "";
   };
 
   function wire(s, seen) {  // the same bridge, with lines

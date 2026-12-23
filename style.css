@@ -43,11 +43,11 @@ figure{display:flex;align-items:flex-end;gap:13px;font-size:13px}figure img{widt
 .moving .stage>.text{position:absolute;left:21px;right:21px;bottom:21px}
 #start .frame{inset:0}
 #article .frame{left:21px;right:21px;top:9svh;height:34svh}#article .sheet{right:21px;bottom:21px;width:89px}#article .text{padding-bottom:0}#article :is(.key,.go){padding-right:110px}#article .go{min-height:55px;align-items:end}
-.moving #bridge .frame{left:0;right:0;top:9svh;height:34svh}#bridge .text{bottom:auto!important;top:47svh}
-.moving .facts{position:absolute;left:21px;right:21px;bottom:21px}.facts div{display:grid;grid-template-columns:89px 1fr;gap:13px;align-items:center}
+.moving #bridge .frame{left:0;right:0;top:8svh;height:30svh}#bridge .text{bottom:auto!important;top:41svh}
+.moving .facts{position:absolute;left:21px;right:21px;bottom:16px}.facts div{display:grid;grid-template-columns:89px 1fr;gap:13px;align-items:center}
 .moving #quito .frame{height:50svh;aspect-ratio:5/6;top:1svh;left:calc(50% - 20.8svh)}#quito figure img{width:110px}
 .moving #quito .text::before{content:"";position:absolute;z-index:-1;inset:-55px -21px -21px;margin:0;opacity:var(--crisp);background:linear-gradient(0deg,#1B1B1B 86%,#1B1B1B00)}
-.moving #interlagos .frame{left:0;width:100%;aspect-ratio:2600/1114;top:18svh}
+.moving #interlagos .frame{left:0;width:100%;aspect-ratio:2600/1114;top:calc(62px + 3svh);overflow:hidden}
 .moving #next .frame{left:21px;right:21px;aspect-ratio:10/3;top:13svh}.moving #next h2{position:absolute;left:21px;top:5svh}#next .text>*+*{margin-top:21px}
 .moving #book .frame{height:50svh;aspect-ratio:800/1115;top:5svh;left:calc(50% - 18svh)}
 
@@ -62,7 +62,7 @@ html:not(.moving) #path li i{background:#8C8C8C}
 #path li p{font-size:14px;line-height:1.5}#path li p b{color:var(--ink);margin-right:8px}#path li.now p b,#path li.now h3{color:var(--blue)}
 .end{margin-top:34px;display:grid;gap:21px}nav{display:flex;flex-wrap:wrap;gap:8px 34px;font-size:21px}nav a{padding:5px 0}.end small{max-width:760px}
 
-@media(min-width:900px),(orientation:landscape){
+@media(min-width:900px) and (min-height:501px){
 body{font-size:17px}
 .moving #start .text{left:5.6vw;right:auto;bottom:9vh}#start .text p:last-child{max-width:460px}
 #article .frame{left:5.6vw;right:5.6vw;top:auto;bottom:9vh;height:50vh}
@@ -85,6 +85,15 @@ body{font-size:17px}
 #path li div{position:absolute;left:calc(var(--x) + var(--w) + 13px);width:min(420px,46vw);margin-top:-3px}#path li.late div{left:auto;right:calc(100% - var(--x) + 13px);text-align:right;width:min(560px,50vw)}#path li.late p b{margin:0 0 0 8px}
 .end{grid-template-columns:61.8fr 38.2fr}.end nav{grid-column:1;font-size:26px}
 }
-@media(max-height:500px) and (orientation:landscape){#language{top:5px}.moving #article .sheet{right:110px}.moving #bridge .text{grid-template-columns:50fr 50fr;gap:21px;padding-right:72px;font-size:11.5px;top:5vh!important}#bridge h2{font-size:22px}body{font-size:13px;line-height:1.4}h2{font-size:26px}h1{font-size:55px}.what{font-size:15px;margin:5px 0}.text>*+*{margin-top:5px}.facts{font-size:12px}.facts dt{font-size:26px}#next article p{font-size:12px}.sheet{height:38vh!important}#quito figure,.key{display:none}#interlagos .text p:first-child{display:none}.moving #interlagos .frame{--w:min(96vw,(100vh - 80px)*2.334)}.go a{padding:5px 0}}
-@media(max-width:899px) and (orientation:portrait) and (max-height:700px){body{font-size:14px}.sheet{width:72px!important}.facts dt{font-size:24px}#bridge .text{top:44svh}#next article p{font-size:13px}#next .text>*+*{margin-top:10px}figure img{width:89px}}
+@media(max-height:500px) and (orientation:landscape){
+body{font-size:13px;line-height:1.4}h2{font-size:24px}h1{font-size:52px}.what{font-size:15px;margin:5px 0}.text>*+*{margin-top:6px}
+#language{top:8px;right:13px}
+.moving #start .text{left:21px;right:42vw;bottom:21px}
+.moving #article .frame{left:48vw;right:21px;top:62px;height:calc(100svh - 83px)}.moving #article .text{left:21px;right:auto;width:43vw;top:21px;bottom:21px}#article :is(.key,.go){padding-right:0;min-height:0}#article .sheet{width:56px;right:auto;left:calc(43vw - 56px);bottom:21px;display:none}
+.moving #bridge .frame{left:48vw;right:21px;top:62px;height:calc(100svh - 83px)}.moving #bridge .text{left:21px;right:auto;width:43vw;top:21px!important;bottom:auto}.moving #bridge .facts{left:21px;right:auto;width:43vw;bottom:16px;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px}.facts div{display:block}.facts dt{font-size:22px}
+.moving #quito .frame{left:54vw;top:60px;height:calc(100svh - 76px)}.moving #quito .text{left:21px;right:auto;width:46vw;top:21px;bottom:16px;display:flex;flex-direction:column;justify-content:space-between}.moving #quito .text::before{inset:-21px;background:linear-gradient(90deg,#1B1B1B 75%,#1B1B1B00)}#quito figure img{width:64px}
+.moving #interlagos .frame{left:48vw;right:21px;width:auto;top:62px;max-height:calc(100svh - 83px)}.moving #interlagos .text{left:21px;right:auto;width:43vw;top:21px;bottom:16px}
+.go a{padding:8px 0}
+}
+@media(max-width:899px) and (orientation:portrait) and (max-height:700px){body{font-size:14px}.sheet{width:72px!important}.facts dt{font-size:24px}.moving #bridge .frame{top:7svh;height:26svh}#bridge .text{top:35svh}#next article p{font-size:13px}#next .text>*+*{margin-top:10px}figure img{width:89px}}
 @media(prefers-reduced-motion:reduce){.moving .stage *{transition:none!important;transform:none!important;filter:none!important}}
