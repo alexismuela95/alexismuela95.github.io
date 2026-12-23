@@ -9,7 +9,7 @@
   });
   const canvas = $("#points"), gl = canvas.getContext("webgl", {antialias: false, alpha: false});
   if (!gl) return;  // the page works without the drawing
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, beside = matchMedia("(min-width: 900px), (orientation: landscape)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, beside = matchMedia("(min-width: 900px) and (min-height: 501px)");
   const random = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(TOTAL);
   const GREY = [140, 140, 140], LIGHT = [216, 216, 216], BLUE = [59, 180, 210], INK = [240, 240, 240];
   const mix = (a, b, t) => a + (b - a) * t, limit = t => Math.min(1, Math.max(0, t)), ease = t => (t = limit(t)) * t * (3 - 2 * t);
@@ -155,11 +155,12 @@
   const ROUTE = {quito: [[.6, .1], [.6, .3], [.5, .42], [.32, .58], [.22, .76], [.13, .9]], interlagos: [[.12, .5], [.3, .5], [.5, .5], [.7, .5], [.88, .5]]};
   const camera = s => {
     const route = ROUTE[s.id], wide = beside.matches;
-    if (!route || calm || (wide && s.id === "interlagos")) return;
+    if (!route || calm || s.id === "interlagos") return;
     const zoom = s.id === "quito" ? (wide ? 2 : 2.4) : 2.6, near = ease((s.hold - .12) / .16) * (1 - ease((s.hold - .8) / .16));
     const step = limit((s.hold - .26) / .54) * (route.length - 1), k = Math.min(route.length - 2, Math.floor(step)), x = mix(route[k][0], route[k + 1][0], step - k), y = mix(route[k][1], route[k + 1][1], step - k);
-    const scale = mix(1, zoom, near);
-    s.frame.style.transform = near ? `translate(${(.5 - x) * 100 * scale * near}%,${(.5 - y) * 100 * scale * near}%) scale(${scale})` : "";
+    const scale = mix(1, zoom, near), target = s.id === "interlagos" ? (s.frame.firstElementChild || s.frame) : s.frame;
+    const maxShift = (scale - 1) / 2, dx = s.id === "interlagos" ? Math.max(-maxShift, Math.min(maxShift, (.5 - x) * scale)) * 100 * near : (.5 - x) * 100 * scale * near, dy = s.id === "interlagos" ? Math.max(-maxShift, Math.min(maxShift, (.5 - y) * scale)) * 100 * near : (.5 - y) * 100 * scale * near;
+    target.style.transform = near ? `translate(${dx}%,${dy}%) scale(${scale})` : "";
   };
 
   function wire(s, seen) {  // the same bridge, with lines
@@ -190,7 +191,10 @@
     line.innerHTML = `<path pathLength="1" d="M${dots.map(d => d.join(" ")).join("L")}"/>` + dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("");
   };
   const connect = () => {
-    const top = quote.getBoundingClientRect().top + scrollY, last = Math.min(document.documentElement.scrollHeight - height, top - height * .66), first = Math.min(last - 1, top - height * 1.02), t = calm ? 1 : limit((position - first) / (last - first));
+    const top = quote.getBoundingClientRect().top + scrollY;
+    const startAt = beside.matches ? top - height * 1.02 : $("#path").getBoundingClientRect().top + scrollY - height * .85;
+    const last = Math.min(document.documentElement.scrollHeight - height, top - height * (beside.matches ? .66 : .55));
+    const first = Math.min(last - 1, startAt), t = calm ? 1 : limit((position - first) / (last - first));
     line.style.setProperty("--left", 1 - t);
     [...line.querySelectorAll("circle")].forEach((c, i, all) => c.classList.toggle("on", t > 0 && t >= i / (all.length - 1) - .02));
   };
@@ -201,11 +205,13 @@
     position = calm || Math.abs(target - position) < .4 || Math.abs(target - position) > height * 4 ? target : mix(position, target, .16);
     let n = 0;
     while (n < scenes.length - 1 && position >= scenes[n + 1].start) n++;
+    const showAt = beside.matches ? .8 : .35;
     scenes.forEach((s, i) => {
-      s.hold = i < n ? 1 : i > n ? 0 : limit((position - s.start - s.travel * height) / (s.stay * height || 1));
-      s.part = i < n ? 1 : i > n ? 0 : limit((position - s.start) / (s.travel * height || 1));
-      const shown = i === n && s.part >= .8 && (s.hold < 1 || s.id === "path");
-      s.stage.classList.toggle("on", s.id === "path" ? i === n && s.part > .5 : shown || (i === 0 && n === 0));
+      const tr = s.tr ?? s.travel, st = s.st ?? s.stay;
+      s.hold = i < n ? 1 : i > n ? 0 : limit((position - s.start - tr * height) / (st * height || 1));
+      s.part = i < n ? 1 : i > n ? 0 : limit((position - s.start) / (tr * height || 1));
+      const shown = i === n && s.part >= showAt && (s.hold < 1 || s.id === "path");
+      s.stage.classList.toggle("on", s.id === "path" ? i === n && s.part > .35 : shown || (i === 0 && n === 0));
       s.seen = i === n ? ease((s.part - .86) / .14) * (1 - ease((s.hold - .94) / .06)) : 0;
       if (s.crisp) s.stage.style.setProperty("--crisp", s.seen);
       if (i === n || i === n - 1) camera(s);
@@ -235,9 +241,12 @@
     for (const c of [canvas, drawing]) { c.width = width * ratio; c.height = height * ratio; c.style.height = height + "px"; }
     gl.viewport(0, 0, canvas.width, canvas.height);
     let start = 0;
+    const wide = beside.matches;
     scenes.forEach((s, i) => {
-      s.start = start; start += (s.travel + s.stay) * height;
-      if (s.id !== "path") s.section.style.height = (s.travel + s.stay + (i === scenes.length - 2 ? .92 : 0)) * height + "px";  // the last scene is a normal page and enters from below
+      s.tr = wide ? s.travel : (s.travel ? (s.id === "path" ? .45 : .5) : 0);
+      s.st = wide ? s.stay : (s.stay ? Math.min(s.stay, s.id === "quito" ? 1.4 : s.id === "bridge" ? 1.1 : .8) : 0);
+      s.start = start; start += (s.tr + s.st) * height;
+      if (s.id !== "path") s.section.style.height = (s.tr + s.st + (i === scenes.length - 2 ? (wide ? .92 : .45) : 0)) * height + "px";  // the last scene is a normal page and enters from below
     });
     trace(); load(scenes.at(-1)); ask();
   }
@@ -245,7 +254,7 @@
   measure();
   addEventListener("scroll", ask, {passive: true}); addEventListener("resize", measure); document.addEventListener("visibilitychange", ask);
   document.fonts?.ready.then(() => { trace(); load(scenes.at(-1)); ask(); });
-  const arrive = s => s.start + (s.travel + s.stay * (s.id === "bridge" ? .7 : .1)) * height;
+  const arrive = s => s.start + ((s.tr ?? s.travel) + (s.st ?? s.stay) * (s.id === "bridge" ? .7 : .1)) * height;
   if (location.hash) {  // from the other language, in the same scene
     const s = scenes.find(x => "#scene=" + x.id === location.hash);
     if (s) { history.scrollRestoration = "manual"; requestAnimationFrame(() => { scrollTo(0, s.id === "path" ? s.section.offsetTop : s.id === "start" ? 0 : arrive(s)); position = scrollY; ask(); }); }
@@ -253,7 +262,7 @@
   $("#language").addEventListener("click", e => { const s = scenes.filter(x => position + 1 >= x.start).at(-1); e.currentTarget.hash = "scene=" + s.id; });
   addEventListener("focusin", e => {  // the keyboard also moves the scenes
     const s = scenes.find(x => x.stage.contains(e.target));
-    if (s && s.id !== "path" && !s.stage.matches(".on")) scrollTo(0, s.start + (s.travel + s.stay * .5) * height);
+    if (s && s.id !== "path" && !s.stage.matches(".on")) scrollTo(0, s.start + ((s.tr ?? s.travel) + (s.st ?? s.stay) * .5) * height);
   });
   if (!calm && matchMedia("(hover: hover)").matches) {
     addEventListener("pointermove", e => { pointer = [e.clientX, e.clientY]; ask(); });
